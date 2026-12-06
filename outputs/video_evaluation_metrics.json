@@ -1,0 +1,25 @@
+{
+  "evaluation_scope": "video_level",
+  "aggregation_method": "mean_fake_probability_across_frames",
+  "limitation_note": "Video-level metrics are aggregated from frame/face probabilities and are not directly interchangeable with individual frame-level metrics.",
+  "checkpoint": "checkpoints/best_model.pt",
+  "threshold": 0.45,
+  "num_videos_evaluated": 1295,
+  "total_frames_evaluated": 21083,
+  "mean_frames_per_video": 16.28030888030888,
+  "accuracy": 0.772972972972973,
+  "precision": 0.7638266068759342,
+  "recall": 0.7897990726429676,
+  "f1_score": 0.776595744680851,
+  "roc_auc": 0.8448775926879998,
+  "confusion_matrix": [
+    [
+      490,
+      158
+    ],
+    [
+      136,
+      511
+    ]
+  ]
+}

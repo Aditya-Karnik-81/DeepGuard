@@ -1,0 +1,37 @@
+# Virtual environments
+.venv/
+.venv-linux/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw datasets, extracted crops, and video archives
+datasets/raw/
+datasets/processed/
+Real-vid/
+Fake-vid/
+*.zip
+*.mp4
+*.mov
+*.avi
+outputs/error_inspection/
+
+# Large model checkpoints
+checkpoints/
+*.pt
+*.pth
+
+# Temporary files and credentials
+tmp/
+*.tmp
+.env
+*.pem
+*.key
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.gravitas/

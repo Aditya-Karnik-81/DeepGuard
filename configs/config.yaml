@@ -1,0 +1,75 @@
+project:
+  name: DeepGuard
+  seed: 42
+  disclaimer: >
+    DeepGuard is a research and classification system, not a definitive
+    authenticity detector. Predictions must not be presented as proof that
+    media is fake or genuine.
+
+classes:
+  0: REAL
+  1: FAKE
+
+paths:
+  raw_dir: datasets/raw
+  real_vid_subdir: Real-vid
+  fake_vid_subdir: Fake-vid
+  metadata_filename: metadata.csv
+  processed_dir: datasets/processed
+  processed_manifest: datasets/processed/manifest.csv
+  splits_dir: datasets/splits
+  checkpoints_dir: checkpoints
+  outputs_dir: outputs
+  experiments_dir: experiments
+
+preprocessing:
+  frames_per_video: 16
+  frame_interval: null
+  target_size: 224
+  face_margin: 0.20
+  min_face_size: 40
+  max_faces_per_frame: 5
+  face_detector_backend: haar
+  dnn_prototxt: null
+  dnn_model: null
+  supported_video_extensions:
+    - .mp4
+    - .mov
+  supported_image_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .webp
+
+splitting:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+model:
+  backbone: efficientnet_b0
+  pretrained: true
+  num_classes: 2
+  dropout: 0.30
+  freeze_backbone: true
+  unfreeze_last_n_blocks: 0
+
+training:
+  batch_size: 32
+  epochs: 15
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  num_workers: 4
+  use_amp: true
+  scheduler: cosine
+  min_lr: 0.000001
+  early_stopping_patience: 5
+
+inference:
+  frames_per_video: 16
+  frame_interval: null
+  suspicious_threshold: 0.65
+  video_fake_threshold: 0.50
+  aggregation_method: mean_fake_prob
+  min_faces_for_summary: 3

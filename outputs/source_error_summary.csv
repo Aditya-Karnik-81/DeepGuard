@@ -1,0 +1,3 @@
+media_type,true_label,num_videos,num_incorrect,false_positives,false_negatives,avg_mean_fake_probability,avg_num_frames,error_rate,true_label_name
+video,0,648,158,158,0,0.3589768274703123,16.132716049382715,0.24382716049382716,REAL
+video,1,647,136,0,136,0.5659841425825967,16.428129829984545,0.21020092735703247,FAKE

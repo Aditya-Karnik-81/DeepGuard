@@ -1,0 +1,38 @@
+project:
+  name: DeepGuard-ExperimentB
+  seed: 42
+
+classes:
+  0: REAL
+  1: FAKE
+
+paths:
+  splits_dir: datasets/splits
+  init_checkpoint: checkpoints/best_model.pt
+  checkpoints_dir: checkpoints/experiment_b
+  outputs_dir: outputs/experiment_b
+
+preprocessing:
+  target_size: 224
+
+model:
+  backbone: efficientnet_b0
+  pretrained: false
+  num_classes: 2
+  dropout: 0.30
+  freeze_backbone: true
+  unfreeze_last_n_blocks: 2
+
+training:
+  batch_size: 32
+  fallback_batch_size: 16
+  epochs: 15
+  backbone_lr: 0.00001
+  classifier_lr: 0.0001
+  weight_decay: 0.0001
+  num_workers: 4
+  use_amp: true
+  scheduler: cosine
+  min_lr: 0.000001
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0

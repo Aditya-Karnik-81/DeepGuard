@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "splits": {
+    "train": {
+      "num_frames": 97540,
+      "num_videos": 6043,
+      "real_videos": 3021,
+      "fake_videos": 3022,
+      "real_frames": 48230,
+      "fake_frames": 49310,
+      "csv_path": "datasets/splits/train.csv"
+    },
+    "val": {
+      "num_frames": 20958,
+      "num_videos": 1295,
+      "real_videos": 647,
+      "fake_videos": 648,
+      "real_frames": 10302,
+      "fake_frames": 10656,
+      "csv_path": "datasets/splits/val.csv"
+    },
+    "test": {
+      "num_frames": 21083,
+      "num_videos": 1295,
+      "real_videos": 648,
+      "fake_videos": 647,
+      "real_frames": 10454,
+      "fake_frames": 10629,
+      "csv_path": "datasets/splits/test.csv"
+    }
+  }
+}

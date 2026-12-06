@@ -1,0 +1,21 @@
+{
+  "evaluation_scope": "image_or_face_level",
+  "limitation_note": "These metrics are computed at the individual face/frame level and do not establish video-level generalization on their own.",
+  "checkpoint": "checkpoints/best_model.pt",
+  "num_test_samples": 21083,
+  "accuracy": 0.7034103305981122,
+  "precision": 0.7421961478857649,
+  "recall": 0.6308213378492803,
+  "f1_score": 0.6819915577480548,
+  "roc_auc": 0.7889477699281124,
+  "confusion_matrix": [
+    [
+      8125,
+      2329
+    ],
+    [
+      3924,
+      6705
+    ]
+  ]
+}
